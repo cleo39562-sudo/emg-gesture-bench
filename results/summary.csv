@@ -1,0 +1,7 @@
+protocol,collection_window_ms,n_windows,pooled_accuracy,participant_macro_f1_mean,feature_plus_predict_p50_ms,feature_plus_predict_p95_ms,timed_calls
+within_person,100,14681,0.920646,0.917352,0.106116,0.157247,100
+unseen_person,100,14681,0.786663,0.7718,0.112346,0.255854,100
+within_person,200,6893,0.937618,0.934049,0.110763,0.148518,100
+unseen_person,200,6893,0.797766,0.779926,0.232568,1.695239,100
+within_person,300,4337,0.938898,0.935251,0.122616,0.292208,100
+unseen_person,300,4337,0.799862,0.779634,0.253644,0.314842,100

@@ -1,0 +1,45 @@
+{
+  "archive_sha256": "e82247b6478e5a1c5ad621c1f2cc1bb878547c51f01f4e6226abb2a4819ce4ee",
+  "participants": 36,
+  "recordings": 72,
+  "missing_label_samples_mapped_to_unmarked": 1,
+  "python": "3.12.14",
+  "numpy": "2.3.5",
+  "scikit_learn": "1.8.0",
+  "machine": "x86_64",
+  "system": "Linux",
+  "thread_limits": {
+    "OMP_NUM_THREADS": "1",
+    "OPENBLAS_NUM_THREADS": "1",
+    "MKL_NUM_THREADS": "1"
+  },
+  "windows_ms": [
+    100,
+    200,
+    300
+  ],
+  "label_order": [
+    "rest",
+    "fist",
+    "wrist flexion",
+    "wrist extension",
+    "radial deviation",
+    "ulnar deviation"
+  ],
+  "timing_scope": "warm feature extraction + standardization + predict; first fold per protocol/duration, 100 calls",
+  "timing_fold": [
+    "01",
+    1
+  ],
+  "real_dataset_checksum_matches": true,
+  "cpu": "AMD EPYC 9V74 80-Core Processor",
+  "replay": {
+    "participant": "01",
+    "recording": 1,
+    "window_start_ms": 7401,
+    "window_end_ms": 7601,
+    "actual": "fist",
+    "predicted": "wrist flexion",
+    "note": "First error in ordered folds; a selected qualitative example, not prevalence."
+  }
+}
