@@ -1,0 +1,33 @@
+{
+  "archive_sha256": "e82247b6478e5a1c5ad621c1f2cc1bb878547c51f01f4e6226abb2a4819ce4ee",
+  "participants": 36,
+  "recording_folds": 72,
+  "test_windows": 6893,
+  "window_ms": 200,
+  "calibration_prefix_ms": 30000,
+  "usable_calibration_windows_range": [
+    149,
+    150
+  ],
+  "participant_mean_macro_f1": {
+    "baseline": 0.7799262393534475,
+    "calibrated": 0.8299170328047167,
+    "paired_delta": 0.04999079345126938,
+    "descriptive_paired_bootstrap_95_interval": [
+      0.03144690157259533,
+      0.06922365629953948
+    ],
+    "improved": 26,
+    "worsened": 9,
+    "worsened_by_at_least_5pp": 1
+  },
+  "pooled_accuracy": {
+    "baseline": 0.7977658494124474,
+    "calibrated": 0.8379515450456986
+  },
+  "python": "3.12.14",
+  "numpy": "2.3.5",
+  "scikit_learn": "1.8.0",
+  "bootstrap_draws": 10000,
+  "bootstrap_seed": 0
+}
