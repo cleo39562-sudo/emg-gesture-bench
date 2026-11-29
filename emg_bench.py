@@ -142,25 +142,30 @@ def folds(records):
             yield "unseen_person", others, test
 
 
-def windows(record: Record, window_ms: int) -> list[Window]:
-    """Nonoverlapping causal-by-construction timestamp windows, with pure labels."""
+def coverage_windows(t: np.ndarray, window_ms: int):
+    """Yield index and timestamp bounds for sufficiently sampled windows, without labels."""
     if window_ms < 20:
         raise ValueError("window length must be at least 20 ms")
-    t = record.time
+    if not len(t):
+        return
     starts = np.arange(t[0], t[-1] - window_ms + 2, window_ms)
-    if not len(starts):
-        return []
     ends = starts + window_ms
     left, right = np.searchsorted(t, starts), np.searchsorted(t, ends)
-    result = []
     for a, b, start, end in zip(left, right, starts, ends, strict=True):
         if b - a < 4 or t[a] > start + 10 or t[b - 1] < end - 11:
             continue
         if np.diff(t[a:b]).max() > 20:
             continue
+        yield int(a), int(b), int(start), int(end)
+
+
+def windows(record: Record, window_ms: int) -> list[Window]:
+    """Nonoverlapping causal-by-construction timestamp windows, with pure labels."""
+    result = []
+    for a, b, start, end in coverage_windows(record.time, window_ms):
         y = record.labels[a:b]
         if int(y[0]) in LABELS and np.all(y == y[0]):
-            result.append(Window(record, int(a), int(b), int(start), int(end), int(y[0])))
+            result.append(Window(record, a, b, start, end, int(y[0])))
     return result
 
 

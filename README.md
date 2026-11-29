@@ -51,6 +51,28 @@ This replay shows one held-out **fist → wrist flexion** error (participant 01,
 | `metadata.json` | Archive checksum, software/CPU details, labels, cleaned-row count, and replay provenance |
 | `replay_error.png`, `replay_error.gif` | Eight-channel trace plus ground truth and held-out prediction; a real incorrect window highlighted when a run finds one |
 
+## Follow-up: 30 seconds of unlabeled calibration
+
+Can a small sample of a new user's signal help without asking them to label gestures? This experiment holds the classifier and the 200 ms test windows fixed, then compares predictions with and without an unlabeled feature adjustment.
+
+For each participant, fit the original classifier on the other 35 people. For each direction of the two-recording split, calibrate on only the first 30 seconds of the **other** recording from the target person. The calibration stage receives raw timestamps and EMG values, not gesture labels, and never reads any test-recording windows. Same-person recordings may be paired in either direction; this is a cross-record simulation, not a prospective or cross-day deployment.
+
+The fixed adjustment moves each target feature median halfway toward the median of the matching unlabeled source prefixes, and scales dispersion halfway in log space toward the source interquartile range. The IQR ratio is capped to 0.25–4 before taking its square root; zero-spread dimensions use unit gain. This is a lightweight baseline, not a reproduction of [EMGSense](https://ieeexplore.ieee.org/document/10099164). The calibration prefix includes unmarked and mixed-gesture windows if timestamp coverage is adequate.
+
+| Metric, identical 6,893 test windows | No calibration | 30 s unlabeled calibration | Change |
+| --- | ---: | ---: | ---: |
+| Mean participant macro-F1 | 77.99% | 82.99% | +5.00 pp |
+| Pooled window accuracy | 79.78% | 83.80% | +4.02 pp |
+
+Across 36 participants, macro-F1 improved for **26**, worsened for **9**, and was unchanged for **1**. One participant lost 5.20 points. The descriptive participant-resampling interval for the mean paired improvement was +3.14 to +6.92 points (10,000 draws). The leave-one-participant-out models share training data; this interval is not an independent external-validation interval. These results are specific to an offline run on one dataset and do not establish real-world benefit, device latency, or robustness to a different calibration activity mix.
+
+```bash
+OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 \
+  python emg_calibration.py --archive data/uci-481.zip --output outputs/calibration
+```
+
+See the [summary](results/calibration/summary.json), [participant-level outcomes](results/calibration/participants.csv), and [recording-level outcomes](results/calibration/folds.csv). The published output contains derived metrics only, no raw EMG. The follow-up implementation and analysis also used AI assistance.
+
 ## Dataset attribution
 
 N. Krilova, I. Kastalskiy, V. Kazantsev, V. Makarov, and S. Lobov (2018), **EMG Data for Gestures**, UCI Machine Learning Repository, [DOI 10.24432/C5ZP5C](https://doi.org/10.24432/C5ZP5C). The [official dataset](https://archive.ics.uci.edu/dataset/481/emg%2Bdata%2Bfor%2Bgestures) is [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Replay excerpts are derived from that dataset; channel values are scaled for visualization and predictions were added by this benchmark. No nonpublic recordings are used.
