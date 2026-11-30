@@ -1,0 +1,9 @@
+# Calibration guardrail protocol
+
+This follow-up uses the same public UCI data and outer participant splits as the preceding 30-second study. Its design was fixed before running this comparison, but after inspecting the earlier fixed-calibration results on the same dataset. It is a retrospective nested comparison, not a preregistered independent replication.
+
+- Candidates: no calibration, original fixed calibration, and bounded calibration. The bounded variant preserves the original half-strength median shift but clips the resulting per-feature gain to [0.8, 1.25], versus [0.5, 2.0] for the original.
+- For each held-out person, choose one candidate using only the other people. For each inner pseudo-target, train the classifier and build the source reference on records from neither the outer person nor that pseudo-target. Evaluate calibration in both recording directions, using only the first 30 seconds of the other recording.
+- Within 0.5 percentage points of the best inner mean participant macro-F1, first minimize recording folds losing at least 5 points versus no calibration, then maximize inner mean participant macro-F1, then prefer uncalibrated, bounded and fixed in that order. Thresholds are fixed heuristics, not optimized from the outer results. Repeat the original classifier fit on the outer training people, and apply the selected policy to both held-out recording directions. The held-out participant's results never select their policy.
+- Report all policies, not just the best: mean participant macro-F1 (first pool each person's two recordings), pooled accuracy, paired loss counts at both levels, and lowest paired recording delta. A fold means one person and one test recording direction; folds are not independent. A lower count is descriptive, not a guarantee or a significance test.
+- This is an offline analysis on the same dataset, not real-time, prospective, independent-cohort, cross-day, clinical, or device validation.

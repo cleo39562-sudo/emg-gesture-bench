@@ -80,3 +80,23 @@ N. Krilova, I. Kastalskiy, V. Kazantsev, V. Makarov, and S. Lobov (2018), **EMG 
 ## Project provenance
 
 The initial implementation, tests, and analysis were prepared with AI assistance. The published results are reproducible local benchmark measurements; they are not claims about personal authorship or hardware deployment.
+
+## Follow-up: does bounding calibration reduce large losses?
+
+The same 36 people, 72 recording folds and 6,893 windows were evaluated offline. The bounded variant clips feature gains to 0.8–1.25 while keeping the original median shift. The nested selector used only the other participants to choose a policy for each test person. See [protocol and thresholds](GUARDRAIL_PROTOCOL.md).
+
+| Policy | Mean participant macro-F1 | Gain vs none | Recording folds losing ≥5 pp | Worst recording delta |
+| --- | ---: | ---: | ---: | ---: |
+| No calibration | 77.99% | 0.00 pp | 0 / 72 | 0.00 pp |
+| Original fixed calibration | 82.99% | +5.00 pp | 3 / 72 | −10.94 pp |
+| Bounded calibration | 81.94% | +3.95 pp | 2 / 72 | −6.13 pp |
+| Nested selector | 82.99% | +5.00 pp | 3 / 72 | −10.94 pp |
+
+Bounding traded 1.05 points of mean macro-F1 for a smaller worst loss and one fewer recording fold losing ≥5 pp. It did **not** reduce declines overall: 10 people declined with bounded versus 9 with the original, and 12 recording folds declined versus 11. The nested selector chose the original calibration for all 36 people, so it provided **no** extra protection under these criteria: on the inner source folds, the original led the bounded version by 0.64–1.30 points, above the allowed 0.50-point gap every time. This is a retrospective result on the same dataset, not independent evidence, a safety guarantee, or a recommendation for device settings.
+
+```bash
+OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 python emg_guardrail.py \
+  --archive data/uci-481.zip --output outputs/guardrail
+```
+
+See [summary](results/guardrail/summary.json), [participants](results/guardrail/participants.csv), [recording folds](results/guardrail/folds.csv), and [inner selections](results/guardrail/selection.csv). The extension used AI assistance; the checked-in results contain derived metrics, no raw EMG.

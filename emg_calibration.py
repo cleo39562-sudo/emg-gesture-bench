@@ -42,10 +42,15 @@ class Alignment:
     @classmethod
     def fit(cls, target: np.ndarray, source: np.ndarray) -> Alignment:
         """Half-strength median shift and bounded geometric half-strength scaling."""
+        return cls.fit_reference(target, robust_stats(source))
+
+    @classmethod
+    def fit_reference(cls, target: np.ndarray, reference: tuple[np.ndarray, np.ndarray]) -> Alignment:
+        """Fit against precomputed source median and IQR."""
         if len(target) < MIN_CALIBRATION_WINDOWS:
             raise ValueError("Too few unlabeled calibration windows")
         target_center, target_iqr = robust_stats(target)
-        source_center, source_iqr = robust_stats(source)
+        source_center, source_iqr = reference
         ratio = np.ones_like(target_iqr)
         stable = (target_iqr > 1e-8) & (source_iqr > 1e-8)
         np.divide(source_iqr, target_iqr, out=ratio, where=stable)
